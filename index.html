@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Kegel">
 <meta name="theme-color" content="#0F6E56">
 <style>
-:root{--bg:#f7f6f2;--card:#fff;--tx:#1f1f1f;--tx2:#6b6b66;--line:rgba(0,0,0,.1);--neu:#ebe9e2;--sq:#cdeee1;--sqt:#0F6E56;--acc:#dbe9f8;--acct:#185FA5;--btn:#1f1f1f;--btnt:#fff;--warn:#FAEEDA;--warnt:#854F0B}
-@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--tx:#eee;--tx2:#a3a3a3;--line:rgba(255,255,255,.12);--neu:#2a2a2a;--sq:#0b4a3b;--sqt:#9FE1CB;--acc:#0c3157;--acct:#B5D4F4;--btn:#efefef;--btnt:#191919;--warn:#412402;--warnt:#FAC775}}
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f1f1f;--tx2:#6b6b66;--line:rgba(0,0,0,.1);--neu:#ebe9e2;--sq:#cdeee1;--sqt:#0F6E56;--acc:#dbe9f8;--acct:#185FA5;--btn:#1f1f1f;--btnt:#fff;--warn:#FAEEDA;--warnt:#854F0B;--h1:#d5efe4;--h2:#8fd9be;--h3:#0F6E56}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--tx:#eee;--tx2:#a3a3a3;--line:rgba(255,255,255,.12);--neu:#2a2a2a;--sq:#0b4a3b;--sqt:#9FE1CB;--acc:#0c3157;--acct:#B5D4F4;--btn:#efefef;--btnt:#191919;--warn:#412402;--warnt:#FAC775;--h1:#163d33;--h2:#11604b;--h3:#1d9e75}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 main{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px)}
@@ -26,6 +26,24 @@ button:active{transform:scale(.98)}
 .hc ul,.hc ol{margin:0;padding-left:1.2rem;font-size:14px;line-height:1.6;color:var(--tx2)}
 .warn{background:var(--warn);border-color:transparent}
 .warn h3,.warn ul{color:var(--warnt)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.g3 .stat{padding:10px 12px}
+.g3 .stat b{font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{font-size:12px;color:var(--tx2);text-align:center;padding-bottom:2px}
+.cal div[data-k]{aspect-ratio:1;border-radius:8px;background:var(--neu);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer}
+.cal div.h1{background:var(--h1)}
+.cal div.h2{background:var(--h2)}
+.cal div.h3{background:var(--h3);color:#fff}
+.cal div.td{font-weight:700;box-shadow:inset 0 0 0 2px var(--tx)}
+.cal div.fu{opacity:.35}
+.cal div.sel{outline:2px solid var(--acct);outline-offset:1px}
+.lg{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:12px;color:var(--tx2);margin-top:8px}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.lv{display:flex;gap:6px}
+.lv span{flex:1;height:32px;border-radius:8px;background:var(--neu);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--tx2)}
+.lv .cur{box-shadow:inset 0 0 0 2px var(--acct);color:var(--tx);font-weight:600}
+.lv .ok{background:var(--h3);color:#fff}
 </style>
 </head>
 <body>
@@ -55,6 +73,23 @@ button:active{transform:scale(.98)}
 <div class="grid">
 <div class="stat"><small>Συνεδρίες σήμερα</small><b id="today">0 / 3</b></div>
 <div class="stat"><small>Στο επίπεδο αυτό</small><b id="lvdone">0 / 3</b></div>
+</div>
+<div class="hc" style="margin-top:16px;margin-bottom:0">
+<div class="row" style="margin-bottom:10px">
+<button id="pm" aria-label="Προηγούμενος μήνας" style="width:40px;height:40px;font-size:20px">‹</button>
+<div id="mon" style="font-size:16px;font-weight:500"></div>
+<button id="nm" aria-label="Επόμενος μήνας" style="width:40px;height:40px;font-size:20px">›</button>
+</div>
+<div id="cal" class="cal"></div>
+<div class="lg">Συνεδρίες <i style="background:var(--h1)"></i>1 <i style="background:var(--h2)"></i>2 <i style="background:var(--h3)"></i>3</div>
+<div style="margin:10px 0 14px;min-height:44px"><div id="dh" style="font-size:15px;font-weight:500"></div><div id="dl" style="font-size:14px;color:var(--tx2);line-height:1.5"></div></div>
+<div class="g3">
+<div class="stat"><small>Σερί ημερών</small><b id="stk">0</b></div>
+<div class="stat"><small>Μέρες μήνα</small><b id="mdy">0</b></div>
+<div class="stat"><small>Σύνολο</small><b id="tot">0</b></div>
+</div>
+<div style="font-size:13px;color:var(--tx2);margin:14px 0 6px">Επίπεδα</div>
+<div id="lvls" class="lv"></div>
 </div>
 <button id="hb" style="width:100%;margin-top:16px">Οδηγίες</button>
 <div id="help" style="display:none;margin-top:16px">
@@ -88,31 +123,51 @@ button:active{transform:scale(.98)}
 const L=[[3,3,10,0],[4,4,10,5],[5,5,12,10],[6,5,12,10],[8,6,12,15],[10,8,15,20]];
 const $=id=>document.getElementById(id);
 const K='kegel-v1',day=()=>new Date().toDateString();
-let st={li:0,done:[0,0,0,0,0,0],date:day(),today:0,vib:true};
-try{Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const MN=['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'];
+const MG=['Ιανουαρίου','Φεβρουαρίου','Μαρτίου','Απριλίου','Μαΐου','Ιουνίου','Ιουλίου','Αυγούστου','Σεπτεμβρίου','Οκτωβρίου','Νοεμβρίου','Δεκεμβρίου'];
+const WD=['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'];
+function p2(x){return String(x).padStart(2,'0')}
+function dk(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+let st={li:0,done:[0,0,0,0,0,0],date:day(),today:0,vib:true,log:{}};
+try{const o=JSON.parse(localStorage.getItem(K));if(o){Object.assign(st,o);if(!o.log&&o.date===day()&&o.today)st.log[dk(new Date())]=Array.from({length:o.today},()=>({l:st.li+1,t:''}))}}catch(e){}
+let vm=new Date(new Date().getFullYear(),new Date().getMonth(),1),sel=dk(new Date());
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 function fresh(){if(st.date!==day()){st.date=day();st.today=0;save()}}
 let steps=[],si=0,endAt=0,rem=0,t=null,state='idle',wl=null;
 const S={prep:['Ετοιμάσου','var(--acc)','var(--acct)',.6],sq:['Σφίξε','var(--sq)','var(--sqt)',1],rx:['Χαλάρωσε','var(--neu)','var(--tx2)',.6],brk:['Γρήγορες σε λίγο','var(--acc)','var(--acct)',.6]};
-function info(){fresh();const[h,r,n,f]=L[st.li];$('lvl').textContent='Επίπεδο '+(st.li+1)+' / '+L.length;$('info').textContent='Σύσφιξη '+h+'″ · χαλάρωση '+r+'″ · '+n+' επαν.'+(f?' + '+f+' γρήγορες':'');$('lvdone').textContent=st.done[st.li]+' / 3';$('today').textContent=st.today+' / 3'}
+function info(){fresh();const[h,r,n,f]=L[st.li];$('lvl').textContent='Επίπεδο '+(st.li+1)+' / '+L.length;$('info').textContent='Σύσφιξη '+h+'″ · χαλάρωση '+r+'″ · '+n+' επαν.'+(f?' + '+f+' γρήγορες':'');$('lvdone').textContent=st.done[st.li]+' / 3';$('today').textContent=st.today+' / 3';$('lvls').innerHTML=L.map((_,i)=>'<span class="'+(i===st.li?'cur ':'')+(st.done[i]>=3?'ok':'')+'">'+(st.done[i]>=3?'✓ ':'')+(i+1)+'</span>').join('')}
+function cal(){const y=vm.getFullYear(),m=vm.getMonth(),tk=dk(new Date());let h='',md=0;
+['Δε','Τρ','Τε','Πε','Πα','Σα','Κυ'].forEach(w=>h+='<div class="wd">'+w+'</div>');
+for(let i=(new Date(y,m,1).getDay()+6)%7;i>0;i--)h+='<div></div>';
+const nd=new Date(y,m+1,0).getDate();
+for(let d=1;d<=nd;d++){const k=dk(new Date(y,m,d)),n=(st.log[k]||[]).length;if(n)md++;h+='<div data-k="'+k+'" class="'+(n?'h'+Math.min(n,3):'')+(k===tk?' td':'')+(k>tk?' fu':'')+(k===sel?' sel':'')+'">'+d+'</div>'}
+$('cal').innerHTML=h;$('mon').textContent=MN[m]+' '+y;$('mdy').textContent=md;
+let s=0,c=new Date();if(!st.log[dk(c)])c.setDate(c.getDate()-1);while(st.log[dk(c)]){s++;c.setDate(c.getDate()-1)}
+$('stk').textContent=s;$('tot').textContent=Object.values(st.log).reduce((a,b)=>a+b.length,0);
+const[sy,sm,sd]=sel.split('-').map(Number),a=st.log[sel]||[];
+$('dh').textContent=WD[new Date(sy,sm-1,sd).getDay()]+' '+sd+' '+MG[sm-1];
+$('dl').textContent=a.length?a.length+(a.length>1?' συνεδρίες: ':' συνεδρία: ')+a.map(e=>(e.t?e.t+' ':'')+'επ. '+e.l).join(' · '):(sel>tk?'Δεν έχει έρθει ακόμα':'Καμία συνεδρία')}
 function build(){const[h,r,n,f]=L[st.li];steps=[{t:'prep',d:3}];for(let i=1;i<=n;i++)steps.push({t:'sq',d:h,i,n,k:0},{t:'rx',d:r,i,n,k:0});if(f){steps.push({t:'brk',d:5});for(let i=1;i<=f;i++)steps.push({t:'sq',d:1,i,n:f,k:1},{t:'rx',d:1,i,n:f,k:1})}}
 function vib(ms){try{if(st.vib&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 async function wake(on){try{if(on&&'wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&state==='run')wake(true)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(state==='run')wake(true);info();cal()}});
 function enter(){const s=steps[si],c=S[s.t],ring=$('ring');ring.style.transition='transform '+Math.min(.6,s.d*.45)+'s ease, background .3s';ring.style.transform='scale('+c[3]+')';ring.style.background=c[1];$('ph').textContent=c[0];$('ph').style.color=c[2];$('rep').textContent=s.i?(s.k?'Γρήγορη ':'Επανάληψη ')+s.i+' / '+s.n:(s.t==='prep'?'Ανάπνεε κανονικά':'Σύντομη ξεκούραση');endAt=Date.now()+s.d*1000;if(s.t==='sq')vib(s.k?60:200);else if(s.t==='rx')vib(40);$('bar').style.width=Math.round(si/steps.length*100)+'%'}
 function tick(){if(endAt-Date.now()<=0){si++;if(si>=steps.length)return finish();enter()}$('cd').textContent=Math.max(1,Math.ceil((endAt-Date.now())/1000))}
 function start(){build();si=0;state='run';enter();tick();t=setInterval(tick,100);$('go').textContent='Παύση';wake(true)}
 function pause(){rem=endAt-Date.now();clearInterval(t);state='pause';$('go').textContent='Συνέχεια';$('ph').textContent='Παύση';wake(false)}
 function resume(){endAt=Date.now()+rem;state='run';$('ph').textContent=S[steps[si].t][0];t=setInterval(tick,100);$('go').textContent='Παύση';wake(true)}
 function reset(msg){clearInterval(t);state='idle';wake(false);$('go').textContent='Έναρξη';const ring=$('ring');ring.style.transform='scale(.6)';ring.style.background='var(--neu)';$('ph').textContent='Έτοιμος;';$('ph').style.color='var(--tx2)';$('cd').textContent='–';$('rep').textContent=msg||'Πάτα έναρξη όταν είσαι έτοιμος';$('bar').style.width='0'}
-function finish(){fresh();st.today++;st.done[st.li]++;save();vib([150,100,150]);const up=st.done[st.li]>=3&&st.li<L.length-1;info();reset(up?'Μπράβο. Είσαι έτοιμος για το επίπεδο '+(st.li+2)+'.':'Μπράβο, η συνεδρία ολοκληρώθηκε.');$('bar').style.width='100%';$('ring').style.background='var(--sq)';$('ph').textContent='Τέλος';$('ph').style.color='var(--sqt)'}
+function finish(){fresh();st.today++;st.done[st.li]++;const n=new Date(),k=dk(n);(st.log[k]=st.log[k]||[]).push({l:st.li+1,t:p2(n.getHours())+':'+p2(n.getMinutes())});save();sel=k;vm=new Date(n.getFullYear(),n.getMonth(),1);vib([150,100,150]);const up=st.done[st.li]>=3&&st.li<L.length-1;info();cal();reset(up?'Μπράβο. Είσαι έτοιμος για το επίπεδο '+(st.li+2)+'.':'Μπράβο, η συνεδρία ολοκληρώθηκε.');$('bar').style.width='100%';$('ring').style.background='var(--sq)';$('ph').textContent='Τέλος';$('ph').style.color='var(--sqt)'}
 $('go').onclick=()=>{state==='idle'?start():state==='run'?pause():resume()};
 $('stop').onclick=()=>reset();
 $('prev').onclick=()=>{if(state!=='idle')return;st.li=Math.max(0,st.li-1);save();info()};
 $('next').onclick=()=>{if(state!=='idle')return;st.li=Math.min(L.length-1,st.li+1);save();info()};
 $('vib').checked=st.vib;$('vib').onchange=e=>{st.vib=e.target.checked;save()};
 $('hb').onclick=()=>{const o=$('help').style.display==='none';$('help').style.display=o?'block':'none';$('hb').textContent=o?'Απόκρυψη οδηγιών':'Οδηγίες'};
-info();
+$('cal').onclick=e=>{const k=e.target.dataset.k;if(k){sel=k;cal()}};
+$('pm').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);cal()};
+$('nm').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);cal()};
+info();cal();
 (function(){try{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#0F6E56';x.fillRect(0,0,512,512);x.strokeStyle='#9FE1CB';x.lineWidth=28;x.beginPath();x.arc(256,256,170,0,7);x.stroke();x.fillStyle='#E1F5EE';x.beginPath();x.arc(256,256,95,0,7);x.fill();const u=c.toDataURL('image/png');['apple-touch-icon','icon'].forEach(r=>{const l=document.createElement('link');l.rel=r;l.href=u;document.head.appendChild(l)});const m={name:'Kegel προπονητής',short_name:'Kegel',display:'standalone',background_color:'#0F6E56',theme_color:'#0F6E56',start_url:location.href,icons:[{src:u,sizes:'512x512',type:'image/png'}]};const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l)}catch(e){}})();
 </script>
 </body>
