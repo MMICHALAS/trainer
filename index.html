@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kegel</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kegel">
+<meta name="theme-color" content="#0F6E56">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f1f1f;--tx2:#6b6b66;--line:rgba(0,0,0,.1);--neu:#ebe9e2;--sq:#cdeee1;--sqt:#0F6E56;--acc:#dbe9f8;--acct:#185FA5;--btn:#1f1f1f;--btnt:#fff;--warn:#FAEEDA;--warnt:#854F0B}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--tx:#eee;--tx2:#a3a3a3;--line:rgba(255,255,255,.12);--neu:#2a2a2a;--sq:#0b4a3b;--sqt:#9FE1CB;--acc:#0c3157;--acct:#B5D4F4;--btn:#efefef;--btnt:#191919;--warn:#412402;--warnt:#FAC775}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+button{font:inherit;color:var(--tx);background:transparent;border:1px solid var(--line);border-radius:10px;height:48px;font-size:16px}
+button:active{transform:scale(.98)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--neu);border-radius:10px;padding:14px}
+.stat small{display:block;font-size:13px;color:var(--tx2)}
+.stat b{font-size:24px;font-weight:500}
+.hc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.hc h3{margin:0 0 6px;font-size:16px;font-weight:500}
+.hc ul,.hc ol{margin:0;padding-left:1.2rem;font-size:14px;line-height:1.6;color:var(--tx2)}
+.warn{background:var(--warn);border-color:transparent}
+.warn h3,.warn ul{color:var(--warnt)}
+</style>
+</head>
+<body>
+<main>
+<div class="row">
+<button id="prev" aria-label="Προηγούμενο επίπεδο" style="width:48px;font-size:22px">‹</button>
+<div style="text-align:center;min-width:0">
+<div id="lvl" style="font-size:18px;font-weight:500">Επίπεδο 1 / 6</div>
+<div id="info" style="font-size:13px;color:var(--tx2)"></div>
+</div>
+<button id="next" aria-label="Επόμενο επίπεδο" style="width:48px;font-size:22px">›</button>
+</div>
+<div style="position:relative;height:270px;display:flex;align-items:center;justify-content:center">
+<div id="ring" style="position:absolute;width:250px;height:250px;border-radius:50%;background:var(--neu);transform:scale(.6);transition:transform .6s ease,background .3s"></div>
+<div style="position:relative;text-align:center">
+<div id="ph" style="font-size:20px;font-weight:500;color:var(--tx2)">Έτοιμος;</div>
+<div id="cd" style="font-size:52px;font-weight:500;line-height:1.15">–</div>
+</div>
+</div>
+<div id="rep" style="font-size:15px;color:var(--tx2);text-align:center">Πάτα έναρξη όταν είσαι έτοιμος</div>
+<div style="height:6px;background:var(--neu);border-radius:3px;margin:12px 0 16px;overflow:hidden"><div id="bar" style="height:100%;width:0;background:var(--sqt);transition:width .3s"></div></div>
+<div class="grid">
+<button id="go" style="background:var(--btn);color:var(--btnt);border-color:var(--btn)">Έναρξη</button>
+<button id="stop">Διακοπή</button>
+</div>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--tx2);margin:14px 0 16px"><input type="checkbox" id="vib"> Δόνηση σε κάθε αλλαγή</label>
+<div class="grid">
+<div class="stat"><small>Συνεδρίες σήμερα</small><b id="today">0 / 3</b></div>
+<div class="stat"><small>Στο επίπεδο αυτό</small><b id="lvdone">0 / 3</b></div>
+</div>
+<button id="hb" style="width:100%;margin-top:16px">Οδηγίες</button>
+<div id="help" style="display:none;margin-top:16px">
+<div class="hc"><h3>Βρες τον σωστό μυ</h3><ul>
+<li>Είναι ο μυς που σφίγγεις για να κόψεις τα ούρα ή να συγκρατήσεις αέρια.</li>
+<li>Όταν τον σφίγγεις σωστά, η βάση του πέους τραβιέται ελαφρά μέσα και οι όρχεις ανεβαίνουν λίγο.</li>
+<li>Μπορείς να κόψεις την ούρηση μία φορά για να τον αναγνωρίσεις, όχι ως άσκηση.</li></ul></div>
+<div class="hc"><h3>Πώς γίνεται μια συνεδρία</h3><ol>
+<li>Ξάπλωσε ανάσκελα με λυγισμένα γόνατα και ξεκίνα από το επίπεδο 1.</li>
+<li>Πάτα έναρξη. Έχεις 3 δευτερόλεπτα να ετοιμαστείς.</li>
+<li>Σφίξε: ο κύκλος μεγαλώνει. Τράβα μέσα και πάνω και κράτα ως το τέλος του χρόνου.</li>
+<li>Χαλάρωσε: ο κύκλος μικραίνει. Άφησε τον μυ εντελώς.</li>
+<li>Γρήγορες: σφίγγεις και αφήνεις μία φορά κάθε δευτερόλεπτο.</li></ol></div>
+<div class="hc"><h3>Πρόγραμμα</h3><ul>
+<li>Κάνε 3 συνεδρίες τη μέρα: πρωί, μεσημέρι και βράδυ.</li>
+<li>Ανέβα επίπεδο όταν βγάζεις άνετα 3 συνεδρίες χωρίς να χάνεις τη σύσφιξη.</li>
+<li>Μετά το ξάπλωμα, συνέχισε καθιστός και ύστερα όρθιος.</li>
+<li>Η βελτίωση φαίνεται συνήθως σε λίγες εβδομάδες έως 3 μήνες.</li></ul></div>
+<div class="hc"><h3>Συχνά λάθη</h3><ul>
+<li>Κρατάς την αναπνοή σου.</li>
+<li>Σφίγγεις κοιλιά, γλουτούς ή μηρούς.</li>
+<li>Σπρώχνεις προς τα κάτω αντί να τραβάς προς τα πάνω.</li>
+<li>Κάνεις παραπάνω από όσο χρειάζεται και ο μυς κουράζεται.</li></ul></div>
+<div class="hc warn"><h3>Πότε να μιλήσεις με ειδικό</h3><ul>
+<li>Αν νιώθεις πόνο στη λεκάνη ή στο περίνεο.</li>
+<li>Αν δεν δεις καμία βελτίωση μετά από 3 μήνες.</li>
+<li>Ουρολόγος ή φυσικοθεραπευτής πυελικού εδάφους μπορεί να βοηθήσει.</li></ul></div>
+</div>
+</main>
+<script>
+const L=[[3,3,10,0],[4,4,10,5],[5,5,12,10],[6,5,12,10],[8,6,12,15],[10,8,15,20]];
+const $=id=>document.getElementById(id);
+const K='kegel-v1',day=()=>new Date().toDateString();
+let st={li:0,done:[0,0,0,0,0,0],date:day(),today:0,vib:true};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function fresh(){if(st.date!==day()){st.date=day();st.today=0;save()}}
+let steps=[],si=0,endAt=0,rem=0,t=null,state='idle',wl=null;
+const S={prep:['Ετοιμάσου','var(--acc)','var(--acct)',.6],sq:['Σφίξε','var(--sq)','var(--sqt)',1],rx:['Χαλάρωσε','var(--neu)','var(--tx2)',.6],brk:['Γρήγορες σε λίγο','var(--acc)','var(--acct)',.6]};
+function info(){fresh();const[h,r,n,f]=L[st.li];$('lvl').textContent='Επίπεδο '+(st.li+1)+' / '+L.length;$('info').textContent='Σύσφιξη '+h+'″ · χαλάρωση '+r+'″ · '+n+' επαν.'+(f?' + '+f+' γρήγορες':'');$('lvdone').textContent=st.done[st.li]+' / 3';$('today').textContent=st.today+' / 3'}
+function build(){const[h,r,n,f]=L[st.li];steps=[{t:'prep',d:3}];for(let i=1;i<=n;i++)steps.push({t:'sq',d:h,i,n,k:0},{t:'rx',d:r,i,n,k:0});if(f){steps.push({t:'brk',d:5});for(let i=1;i<=f;i++)steps.push({t:'sq',d:1,i,n:f,k:1},{t:'rx',d:1,i,n:f,k:1})}}
+function vib(ms){try{if(st.vib&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+async function wake(on){try{if(on&&'wakeLock' in navigator)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&state==='run')wake(true)});
+function enter(){const s=steps[si],c=S[s.t],ring=$('ring');ring.style.transition='transform '+Math.min(.6,s.d*.45)+'s ease, background .3s';ring.style.transform='scale('+c[3]+')';ring.style.background=c[1];$('ph').textContent=c[0];$('ph').style.color=c[2];$('rep').textContent=s.i?(s.k?'Γρήγορη ':'Επανάληψη ')+s.i+' / '+s.n:(s.t==='prep'?'Ανάπνεε κανονικά':'Σύντομη ξεκούραση');endAt=Date.now()+s.d*1000;if(s.t==='sq')vib(s.k?60:200);else if(s.t==='rx')vib(40);$('bar').style.width=Math.round(si/steps.length*100)+'%'}
+function tick(){if(endAt-Date.now()<=0){si++;if(si>=steps.length)return finish();enter()}$('cd').textContent=Math.max(1,Math.ceil((endAt-Date.now())/1000))}
+function start(){build();si=0;state='run';enter();tick();t=setInterval(tick,100);$('go').textContent='Παύση';wake(true)}
+function pause(){rem=endAt-Date.now();clearInterval(t);state='pause';$('go').textContent='Συνέχεια';$('ph').textContent='Παύση';wake(false)}
+function resume(){endAt=Date.now()+rem;state='run';$('ph').textContent=S[steps[si].t][0];t=setInterval(tick,100);$('go').textContent='Παύση';wake(true)}
+function reset(msg){clearInterval(t);state='idle';wake(false);$('go').textContent='Έναρξη';const ring=$('ring');ring.style.transform='scale(.6)';ring.style.background='var(--neu)';$('ph').textContent='Έτοιμος;';$('ph').style.color='var(--tx2)';$('cd').textContent='–';$('rep').textContent=msg||'Πάτα έναρξη όταν είσαι έτοιμος';$('bar').style.width='0'}
+function finish(){fresh();st.today++;st.done[st.li]++;save();vib([150,100,150]);const up=st.done[st.li]>=3&&st.li<L.length-1;info();reset(up?'Μπράβο. Είσαι έτοιμος για το επίπεδο '+(st.li+2)+'.':'Μπράβο, η συνεδρία ολοκληρώθηκε.');$('bar').style.width='100%';$('ring').style.background='var(--sq)';$('ph').textContent='Τέλος';$('ph').style.color='var(--sqt)'}
+$('go').onclick=()=>{state==='idle'?start():state==='run'?pause():resume()};
+$('stop').onclick=()=>reset();
+$('prev').onclick=()=>{if(state!=='idle')return;st.li=Math.max(0,st.li-1);save();info()};
+$('next').onclick=()=>{if(state!=='idle')return;st.li=Math.min(L.length-1,st.li+1);save();info()};
+$('vib').checked=st.vib;$('vib').onchange=e=>{st.vib=e.target.checked;save()};
+$('hb').onclick=()=>{const o=$('help').style.display==='none';$('help').style.display=o?'block':'none';$('hb').textContent=o?'Απόκρυψη οδηγιών':'Οδηγίες'};
+info();
+(function(){try{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#0F6E56';x.fillRect(0,0,512,512);x.strokeStyle='#9FE1CB';x.lineWidth=28;x.beginPath();x.arc(256,256,170,0,7);x.stroke();x.fillStyle='#E1F5EE';x.beginPath();x.arc(256,256,95,0,7);x.fill();const u=c.toDataURL('image/png');['apple-touch-icon','icon'].forEach(r=>{const l=document.createElement('link');l.rel=r;l.href=u;document.head.appendChild(l)});const m={name:'Kegel προπονητής',short_name:'Kegel',display:'standalone',background_color:'#0F6E56',theme_color:'#0F6E56',start_url:location.href,icons:[{src:u,sizes:'512x512',type:'image/png'}]};const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l)}catch(e){}})();
+</script>
+</body>
+</html>
